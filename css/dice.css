@@ -1,0 +1,281 @@
+/* ========================================
+   骰魂 Dice Soul - Dice Styles
+   ======================================== */
+
+/* ---------- Dice Base ---------- */
+.dice {
+    --dice-size: 70px;
+    --dice-color: var(--dice-steel);
+
+    width: var(--dice-size);
+    height: var(--dice-size);
+    background: linear-gradient(145deg,
+            color-mix(in srgb, var(--dice-color) 80%, white),
+            var(--dice-color),
+            color-mix(in srgb, var(--dice-color) 70%, black));
+    border-radius: var(--radius-lg);
+    position: relative;
+    cursor: grab;
+    user-select: none;
+    transition: all var(--transition-base);
+    box-shadow:
+        var(--shadow-md),
+        inset 0 2px 4px rgba(255, 255, 255, 0.2),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xs);
+}
+
+.dice:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow:
+        var(--shadow-lg),
+        0 0 20px color-mix(in srgb, var(--dice-color) 50%, transparent),
+        inset 0 2px 4px rgba(255, 255, 255, 0.2),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.dice:active {
+    cursor: grabbing;
+}
+
+.dice.selected {
+    transform: translateY(-8px) scale(1.1);
+    box-shadow:
+        var(--shadow-lg),
+        0 0 30px color-mix(in srgb, var(--dice-color) 60%, transparent),
+        0 0 60px color-mix(in srgb, var(--dice-color) 30%, transparent);
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+.dice.in-battlefield {
+    opacity: 0.4;
+    pointer-events: none;
+    transform: scale(0.9);
+}
+
+.dice.shattered {
+    opacity: 0.3;
+    filter: grayscale(100%);
+    pointer-events: none;
+    position: relative;
+}
+
+.dice.shattered::after {
+    content: '💀';
+    position: absolute;
+    font-size: 2rem;
+    opacity: 0.8;
+}
+
+/* ---------- Dice Class Variants ---------- */
+.dice.steel-guard {
+    --dice-color: var(--dice-steel);
+}
+
+.dice.blood-crystal {
+    --dice-color: var(--dice-blood);
+}
+
+.dice.light-jade {
+    --dice-color: var(--dice-jade);
+}
+
+.dice.light-jade .dice-face-value,
+.dice.light-jade .dice-class {
+    color: #1a1a25;
+}
+
+.dice.elemental-mage {
+    --dice-color: var(--dice-mage);
+}
+
+/* ---------- Dice Content ---------- */
+.dice-face-value {
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    color: white;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+    text-align: center;
+    line-height: 1.2;
+}
+
+.dice-class {
+    font-size: var(--font-size-xs);
+    color: rgba(255, 255, 255, 0.8);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* ---------- Dice HP Bar ---------- */
+.dice-hp-container {
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    height: 6px;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dice-hp-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--color-danger), var(--color-success));
+    border-radius: var(--radius-full);
+    transition: width var(--transition-base);
+}
+
+.dice-hp-bar.low {
+    background: var(--color-danger);
+    animation: pulse 1s infinite;
+}
+
+.dice-hp-bar.critical {
+    background: var(--color-danger);
+    animation: pulse 0.5s infinite;
+}
+
+.dice-hp-text {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    background: var(--color-bg-dark);
+    padding: 2px 6px;
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-xs);
+    font-weight: 700;
+    color: var(--color-text);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* ---------- Dice Crack Effect ---------- */
+.dice.damaged::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M30 0 L35 25 L20 50 L40 75 L30 100' fill='none' stroke='rgba(0,0,0,0.3)' stroke-width='2'/%3E%3Cpath d='M70 0 L65 30 L80 60 L60 100' fill='none' stroke='rgba(0,0,0,0.3)' stroke-width='2'/%3E%3C/svg%3E");
+    background-size: cover;
+    opacity: 0.5;
+    pointer-events: none;
+    border-radius: var(--radius-lg);
+}
+
+/* ---------- Dice Damage Preview ---------- */
+.dice-damage-preview {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: var(--font-size-xl);
+    font-weight: 900;
+    color: var(--color-danger);
+    text-shadow:
+        0 0 10px var(--color-danger),
+        0 0 20px var(--color-danger);
+    z-index: 10;
+    pointer-events: none;
+    animation: pulse 0.8s infinite;
+}
+
+.dice-death-warning {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1.5rem;
+    animation: shake 0.5s infinite;
+}
+
+/* ---------- Rolling Animation ---------- */
+@keyframes diceRoll {
+    0% {
+        transform: rotateX(0deg) rotateY(0deg);
+    }
+
+    25% {
+        transform: rotateX(90deg) rotateY(45deg);
+    }
+
+    50% {
+        transform: rotateX(180deg) rotateY(90deg);
+    }
+
+    75% {
+        transform: rotateX(270deg) rotateY(135deg);
+    }
+
+    100% {
+        transform: rotateX(360deg) rotateY(180deg);
+    }
+}
+
+.dice.rolling {
+    animation: diceRoll 0.5s ease-out;
+    pointer-events: none;
+}
+
+/* ---------- Shatter Animation ---------- */
+@keyframes shatter {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+        filter: none;
+    }
+
+    50% {
+        transform: scale(1.2);
+        opacity: 0.8;
+        filter: brightness(2);
+    }
+
+    100% {
+        transform: scale(0.5);
+        opacity: 0.3;
+        filter: grayscale(100%);
+    }
+}
+
+.dice.shattering {
+    animation: shatter 0.6s ease-out forwards;
+}
+
+/* ---------- Tooltip ---------- */
+.dice-tooltip {
+    position: absolute;
+    bottom: calc(100% + 10px);
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--color-bg-dark);
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(139, 92, 246, 0.3);
+    white-space: nowrap;
+    font-size: var(--font-size-sm);
+    opacity: 0;
+    visibility: hidden;
+    transition: all var(--transition-fast);
+    z-index: 100;
+    pointer-events: none;
+}
+
+.dice:hover .dice-tooltip {
+    opacity: 1;
+    visibility: visible;
+}
+
+.dice-tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 6px solid transparent;
+    border-top-color: var(--color-bg-dark);
+}

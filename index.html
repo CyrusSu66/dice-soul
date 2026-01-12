@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>骰魂 Dice Soul</title>
+    <meta name="description" content="每一次擲骰，都是一次命運的抉擇；守護你的骰子，就是守護你的靈魂。">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/dice.css">
+    <link rel="stylesheet" href="css/battle.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Header -->
+        <header class="game-header">
+            <h1 class="game-title">骰魂</h1>
+            <div class="round-info">
+                <span class="round-label">回合</span>
+                <span id="round-number" class="round-number">1</span>
+            </div>
+        </header>
+
+        <!-- Battle Arena -->
+        <main class="battle-arena">
+            <!-- Enemy Section -->
+            <section class="enemy-section">
+                <div id="enemy-container" class="enemy-container">
+                    <!-- Enemy will be rendered here -->
+                </div>
+                <div class="enemy-intent" id="enemy-intent">
+                    <!-- Enemy intent preview -->
+                </div>
+            </section>
+
+            <!-- Battle Field (3 slots) -->
+            <section class="battlefield">
+                <h2 class="section-title">戰場</h2>
+                <div class="battlefield-slots" id="battlefield-slots">
+                    <div class="battle-slot" data-slot="0">
+                        <div class="slot-placeholder">拖曳骰子至此</div>
+                    </div>
+                    <div class="battle-slot" data-slot="1">
+                        <div class="slot-placeholder">拖曳骰子至此</div>
+                    </div>
+                    <div class="battle-slot" data-slot="2">
+                        <div class="slot-placeholder">拖曳骰子至此</div>
+                    </div>
+                </div>
+                <div class="damage-preview" id="damage-preview">
+                    <!-- Damage preview will show here -->
+                </div>
+            </section>
+
+            <!-- Action Buttons -->
+            <section class="action-section">
+                <button id="btn-roll" class="btn btn-roll">
+                    <span class="btn-icon">🎲</span>
+                    擲骰
+                </button>
+                <button id="btn-confirm" class="btn btn-confirm" disabled>
+                    <span class="btn-icon">⚔️</span>
+                    出戰
+                </button>
+            </section>
+        </main>
+
+        <!-- Hand Area (6 dice) -->
+        <footer class="hand-area">
+            <h2 class="section-title">手牌</h2>
+            <div class="dice-hand" id="dice-hand">
+                <!-- Dice will be rendered here -->
+            </div>
+        </footer>
+
+        <!-- Battle Log -->
+        <aside class="battle-log" id="battle-log">
+            <h3 class="log-title">戰鬥紀錄</h3>
+            <div class="log-content" id="log-content">
+                <!-- Battle log entries -->
+            </div>
+        </aside>
+
+        <!-- Game Over Overlay -->
+        <div class="overlay" id="game-over-overlay" style="display: none;">
+            <div class="overlay-content">
+                <h2 id="game-result-title">戰鬥結束</h2>
+                <p id="game-result-message"></p>
+                <button id="btn-restart" class="btn btn-restart">重新開始</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
