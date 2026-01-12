@@ -105,18 +105,46 @@ export class BattleUI {
      * 處理擲骰按鈕
      */
     handleRollClick() {
+        // 先清空手牌區，準備動畫
+        this.elements.diceHand.innerHTML = '';
+        this.elements.diceHand.classList.add('rolling-state');
+        
+        // 執行擲骰邏輯
         this.battle.rollDice();
-
-        // 動畫效果
-        const diceElements = this.elements.diceHand.querySelectorAll('.dice');
-        diceElements.forEach((el, i) => {
-            el.classList.add('rolling');
+        
+        // 依序添加骰子並播放動畫
+        this.battle.dice.forEach((dice, index) => {
             setTimeout(() => {
-                el.classList.remove('rolling');
-            }, 500 + i * 100);
+                const element = dice.createElement();
+                element.style.opacity = '0';
+                this.dragDrop.bindDiceEvents(element, dice);
+                this.elements.diceHand.appendChild(element);
+                
+                // 觸發出現動畫
+                requestAnimationFrame(() => {
+                    element.style.opacity = '1';
+                    element.classList.add('rolling');
+                    
+                    // 動畫結束後移除 class
+                    setTimeout(() => {
+                        element.classList.remove('rolling');
+                        element.classList.add('rolled');
+                        setTimeout(() => element.classList.remove('rolled'), 300);
+                    }, 800);
+                });
+            }, index * 120); // 每顆骰子間隔 120ms 出現
         });
-
-        this.render();
+        
+        // 動畫全部結束後移除手牌區發光效果
+        setTimeout(() => {
+            this.elements.diceHand.classList.remove('rolling-state');
+        }, this.battle.dice.length * 120 + 1000);
+        
+        this.renderRoundInfo();
+        this.renderEnemy();
+        this.renderBattlefield();
+        this.renderDamagePreview();
+        this.updateButtonStates();
     }
 
     /**
